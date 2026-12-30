@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: transparent;
+    color: var(--foreground, #111827);
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--card, rgba(128,128,128,0.06));
+    border: 1px solid var(--border, rgba(128,128,128,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--foreground, #111827);
+  }
+  .panel-sub {
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+    margin-bottom: 12px;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .bar-row {
+    margin-bottom: 9px;
+  }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    margin-bottom: 3px;
+  }
+  .bar-label span:last-child {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-foreground, #6b7280);
+    font-size: 11px;
+  }
+  .tracks {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .track {
+    width: 100%;
+    height: 7px;
+    background: var(--secondary, rgba(128,128,128,0.14));
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+  .c1 { background: var(--chart-1, #2563eb); }
+  .c2 { background: var(--chart-2, #10b981); }
+  .c3 { background: var(--chart-3, #f59e0b); }
+  .c4 { background: var(--chart-4, #8b5cf6); }
+  .c-old { background: var(--muted-foreground, #9ca3af); opacity: 0.55; }
+
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th, td {
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--border, rgba(128,128,128,0.18));
+  }
+  th {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted-foreground, #6b7280);
+  }
+  th.num, td.num { text-align: center; font-variant-numeric: tabular-nums; }
+  .pill {
+    display: inline-block;
+    min-width: 44px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 11px;
+  }
+  .p-hi { background: color-mix(in srgb, var(--chart-1, #2563eb) 22%, transparent); color: var(--foreground, inherit); }
+  .p-mid { background: color-mix(in srgb, var(--chart-3, #f59e0b) 20%, transparent); color: var(--foreground, inherit); }
+  .p-lo { background: var(--secondary, rgba(128,128,128,0.12)); color: var(--muted-foreground, #6b7280); }
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .timeline { grid-template-columns: 1fr; }
+  }
+  .phase {
+    background: var(--card, rgba(128,128,128,0.06));
+    border: 1px solid var(--border, rgba(128,128,128,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 12px 14px;
+  }
+  .phase-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 3px;
+  }
+  .phase h4 { font-size: 13px; margin-bottom: 3px; }
+  .phase p { font-size: 11.5px; color: var(--muted-foreground, #6b7280); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="grid">
+    <div class="panel">
+      <div class="panel-title">Opštinsko 3B: Stara vs. Moderna era</div>
+      <div class="panel-sub">% testova na kojima se oblast javlja</div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch c-old"></span>2003–2014 (12 test.)</span>
+        <span class="legend-item"><span class="swatch c1"></span>2016–2026 (10 test.)</span>
+      </div>
+      <div id="era-bars"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Moderna era (2016–2026) po nivoima</div>
+      <div class="panel-sub">Učestalost po testu (Op: 10, Ok: 10, Dr: 9)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Oblast</th>
+              <th class="num">Opš.</th>
+              <th class="num">Okr.</th>
+              <th class="num">Drž.</th>
+            </tr>
+          </thead>
+          <tbody id="level-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="phase">
+      <div class="phase-tag" style="color: var(--chart-1, #2563eb);">Faza 1 · 31 dan</div>
+      <h4>Opštinsko — 30. 1. 2027.</h4>
+      <p>180 min · Cilj: 90–100p · Svi stubovi + 4 probna testa</p>
+    </div>
+    <div class="phase">
+      <div class="phase-tag" style="color: var(--chart-2, #10b981);">Faza 2 · +4 nedelje</div>
+      <h4>Okružno — 27. 2. 2027.</h4>
+      <p>180 min · Cilj: 85–100p · Vektori + 3D + 3 probna testa</p>
+    </div>
+    <div class="phase">
+      <div class="phase-tag" style="color: var(--chart-3, #f59e0b);">Faza 3 · +10 nedelja</div>
+      <h4>Državno — 8. 5. 2027.</h4>
+      <p>240 min · Cilj: TOP 3 (80–95+p) · Analitička, igre, nejedn. + 4 probna</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const eraData = [
+    { name: 'Teorija brojeva', old: 25, mod: 100 },
+    { name: 'Kombinatorika / Logika', old: 50, mod: 90 },
+    { name: 'Trigonometrija', old: 75, mod: 80 },
+    { name: 'Exp / Log / Algebra', old: 83, mod: 80 },
+    { name: 'Planimetrija', old: 42, mod: 70 },
+    { name: 'Stereometrija', old: 92, mod: 30 },
+    { name: 'Sistemi / Determinante', old: 75, mod: 10 }
+  ];
+
+  const eraEl = document.getElementById('era-bars');
+  eraData.forEach(d => {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `
+      <div class="bar-label">
+        <span>${d.name}</span>
+        <span>${d.old}% → <strong>${d.mod}%</strong></span>
+      </div>
+      <div class="tracks">
+        <div class="track"><div class="fill c-old" style="width:${d.old}%"></div></div>
+        <div class="track"><div class="fill c1" style="width:${d.mod}%"></div></div>
+      </div>
+    `;
+    eraEl.appendChild(row);
+  });
+
+  const levelData = [
+    { name: 'Teorija brojeva', op: 100, ok: 100, dr: 100 },
+    { name: 'Kombinatorika / Igre', op: 90, ok: 80, dr: 100 },
+    { name: 'Algebra / Exp-Log / Nejedn.', op: 80, ok: 80, dr: 100 },
+    { name: 'Trigonometrija', op: 80, ok: 70, dr: 56 },
+    { name: 'Planimetrija', op: 70, ok: 60, dr: 56 },
+    { name: 'Stereometrija', op: 30, ok: 50, dr: 44 },
+    { name: 'Vektori / Det.', op: 10, ok: 30, dr: 33 },
+    { name: 'Analitička geom.', op: null, ok: null, dr: 33 }
+  ];
+
+  const pill = v => {
+    if (v === null) return '<span class="pill p-lo">—</span>';
+    const cls = v >= 70 ? 'p-hi' : (v >= 40 ? 'p-mid' : 'p-lo');
+    return `<span class="pill ${cls}">${v}%</span>`;
+  };
+
+  const tbody = document.getElementById('level-rows');
+  levelData.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${r.name}</td>
+      <td class="num">${pill(r.op)}</td>
+      <td class="num">${pill(r.ok)}</td>
+      <td class="num">${pill(r.dr)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+</script>
+</body>
+</html>
