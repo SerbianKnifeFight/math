@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: transparent;
+    color: var(--foreground, #111827);
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap { display: flex; flex-direction: column; gap: 12px; }
+  .hero {
+    background: color-mix(in srgb, var(--chart-4, #8b5cf6) 10%, var(--card, transparent));
+    border: 1px solid color-mix(in srgb, var(--chart-4, #8b5cf6) 40%, var(--border, #ccc));
+    border-radius: var(--radius, 10px);
+    padding: 13px 16px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--chart-4, #7c3aed);
+    margin-bottom: 6px;
+  }
+  .mod-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 560px) { .mod-grid { grid-template-columns: 1fr 1fr; } }
+  .mod-box {
+    background: var(--card, rgba(128,128,128,0.06));
+    border: 1px solid var(--border, rgba(128,128,128,0.25));
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .mod-title { font-size: 11px; font-weight: 700; color: var(--chart-1, #2563eb); }
+  .math {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .bad { font-size: 10.5px; color: var(--destructive, #dc2626); margin-top: 2px; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card, rgba(128,128,128,0.06));
+    border: 1px solid var(--border, rgba(128,128,128,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 13px 15px;
+  }
+  .card h3 { font-size: 12.5px; font-weight: 700; margin-bottom: 7px; }
+  .list { display: flex; flex-direction: column; gap: 6px; }
+  .item {
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--border, rgba(128,128,128,0.2));
+  }
+  .item:last-child { border-bottom: none; padding-bottom: 0; }
+  .note { font-size: 11px; color: var(--muted-foreground, #6b7280); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">Najjače oružje u Teoriji brojeva: Ostaci kvadrata (n²)</div>
+    <div class="mod-grid">
+      <div class="mod-box">
+        <div class="mod-title">mod 3</div>
+        <div class="math">n² ≡ 0, 1</div>
+        <div class="bad">Nikad 2!</div>
+      </div>
+      <div class="mod-box">
+        <div class="mod-title">mod 4</div>
+        <div class="math">n² ≡ 0, 1</div>
+        <div class="bad">Nikad 2, 3!</div>
+      </div>
+      <div class="mod-box">
+        <div class="mod-title">mod 5</div>
+        <div class="math">n² ≡ 0, 1, 4</div>
+        <div class="bad">Nikad 2, 3!</div>
+      </div>
+      <div class="mod-box">
+        <div class="mod-title">mod 8</div>
+        <div class="math">n² ≡ 0, 1, 4</div>
+        <div class="bad">Neparan² ≡ 1!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>1. Kongruencije — a ≡ b (mod m)</h3>
+      <div class="list">
+        <div class="item">
+          <div class="math">a ≡ b (mod m)  ⇔  m | (a − b)</div>
+          <div class="note">Znači: a i b daju isti ostatak pri deljenju sa m.</div>
+        </div>
+        <div class="item">
+          <div class="math">Sabiranje, oduzimanje, množenje, stepen:</div>
+          <div class="note">Ako a ≡ b i c ≡ d (mod m), onda a±c ≡ b±d, ac ≡ bd, a^k ≡ b^k!</div>
+        </div>
+        <div class="item">
+          <div class="math">Negativni ostaci (brži račun!):</div>
+          <div class="note">7 ≡ −1 (mod 4) ⇒ 7^k ≡ (−1)^k (mod 4)!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2. Deljivost, Prosti brojevi i Faktorizacija</h3>
+      <div class="list">
+        <div class="item">
+          <div class="math">Prosti: 2, 3, 5, 7, 11, ...  (1 NIJE prost!)</div>
+          <div class="note">2 je JEDINI paran prost broj. 2027 JE PROST!</div>
+        </div>
+        <div class="item">
+          <div class="math">m·n | A  ⇔  m | A  i  n | A  (ako NZD(m,n)=1)</div>
+          <div class="note">Npr. deljivost sa 12 ⇔ deljivost sa 3 i sa 4!</div>
+        </div>
+        <div class="item">
+          <div class="math">Faktorizacija + Parnost</div>
+          <div class="note">A · B = 2^k ⇒ svaki činilac je ±2^r (jedini neparan delilac je ±1!).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

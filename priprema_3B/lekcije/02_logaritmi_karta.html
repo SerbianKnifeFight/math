@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: transparent;
+    color: var(--foreground, #111827);
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap { display: flex; flex-direction: column; gap: 12px; }
+  .warn {
+    background: color-mix(in srgb, var(--destructive, #ef4444) 10%, var(--card, transparent));
+    border: 1px solid color-mix(in srgb, var(--destructive, #ef4444) 40%, var(--border, #ccc));
+    border-radius: var(--radius, 10px);
+    padding: 13px 16px;
+  }
+  .warn-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--destructive, #dc2626);
+    margin-bottom: 5px;
+  }
+  .domain-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .pill {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--card, rgba(128,128,128,0.08));
+    border: 1px solid var(--border, rgba(128,128,128,0.25));
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card, rgba(128,128,128,0.06));
+    border: 1px solid var(--border, rgba(128,128,128,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 14px 16px;
+  }
+  .card h3 { font-size: 12.5px; font-weight: 700; margin-bottom: 7px; }
+  .list { display: flex; flex-direction: column; gap: 6px; }
+  .item {
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--border, rgba(128,128,128,0.2));
+  }
+  .item:last-child { border-bottom: none; padding-bottom: 0; }
+  .math {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .note { font-size: 11px; color: var(--muted-foreground, #6b7280); margin-top: 2px; }
+  .hl {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--chart-3, #f59e0b) 20%, transparent);
+    font-weight: 600;
+    font-size: 11px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="warn">
+    <div class="warn-title">Pravilo #0 — UVEK prvo napiši DOMEN za <span style="text-transform:none; letter-spacing:0;">log_a(b)</span> pre bilo kakvog računa!</div>
+    <div class="domain-row">
+      <span class="pill">a &gt; 0</span>
+      <span class="pill">a ≠ 1</span>
+      <span class="pill">b &gt; 0</span>
+      <span class="note" style="margin:0;">Definicijska veza: <strong>log_a(b) = c ⇔ a^c = b</strong> (logaritam je samo EKSPONENT!)</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>1. Osnovna pravila računanja</h3>
+      <div class="list">
+        <div class="item">
+          <div class="math">log_a(1) = 0  |  log_a(a) = 1  |  a^(log_a b) = b</div>
+        </div>
+        <div class="item">
+          <div class="math">log_a(x · y) = log_a(x) + log_a(y)</div>
+          <div class="note">Pazi: x &gt; 0 i y &gt; 0 (ne spajaj bez provere domena!)</div>
+        </div>
+        <div class="item">
+          <div class="math">log_a(x / y) = log_a(x) − log_a(y)</div>
+        </div>
+        <div class="item">
+          <div class="math">log_(a^k)(b^m) = (m / k) · log_a(b)</div>
+          <div class="note">Stepen argumenta ide GORE, stepen baze ide DOLE!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2. Promena baze i "Takmičarski asovi"</h3>
+      <div class="list">
+        <div class="item">
+          <div class="math">log_a(b) = log_c(b) / log_c(a)</div>
+          <div class="note">Svedi sve logaritme na istu bazu!</div>
+        </div>
+        <div class="item">
+          <div class="math">log_a(b) = 1 / log_b(a)</div>
+          <div class="note">Čim vidiš log_a(b) i log_b(a) → smena <span class="hl">u + 1/u</span>!</div>
+        </div>
+        <div class="item">
+          <div class="math">a^(log_c b) = b^(log_c a)</div>
+          <div class="note">Zlatni trik za zamenu baze i argumenta (čest na Opštinskom i Okružnom)!</div>
+        </div>
+        <div class="item">
+          <div class="math">u + 1/u = 2  ⇔  u = 1  (za u &gt; 0)</div>
+          <div class="note">Jer (u − 1)^2 / u = 0!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="grid-column: 1 / -1;">
+      <h3>3. Logaritamske i eksponencijalne NEJEDNAKOSTI — Znak zavisi od baze a!</h3>
+      <div class="grid" style="margin-top:6px;">
+        <div class="item" style="border-bottom:none; padding:0;">
+          <div class="math" style="color: var(--chart-2, #10b981);">Ako je a &gt; 1 (rastuća):</div>
+          <div class="math">log_a(x) ≤ log_a(y)  ⇔  0 &lt; x ≤ y</div>
+          <div class="note">Znak nejednakosti OSTAJЕ ISTI!</div>
+        </div>
+        <div class="item" style="border-bottom:none; padding:0;">
+          <div class="math" style="color: var(--destructive, #dc2626);">Ako je 0 &lt; a &lt; 1 (opadajuća):</div>
+          <div class="math">log_a(x) ≤ log_a(y)  ⇔  x ≥ y &gt; 0</div>
+          <div class="note">Znak nejednakosti se OBAVEZNO OKREĆE!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
